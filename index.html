@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -220,7 +219,7 @@ Pesan lewat WhatsApp. Stok dan ongkir dikonfirmasi admin sebelum pembayaran.
 <ul>
 <li><span class="ic">💬</span><span><b>Pesan via WhatsApp</b><small>Tanya stok dan konfirmasi langsung dengan admin</small></span></li>
 <li><span class="ic">📦</span><span><b>Stok transparan</b><small>Sisa stok terlihat jelas di setiap produk</small></span></li>
-<li><span class="ic">🚚</span><span><b>Ongkir Rp10.000</b><small>Biaya pengiriman per pesanan</small></span></li>
+<li><span class="ic">🚚</span><span><b>Ongkir Rp5.000</b><small>Biaya pengiriman per pesanan</small></span></li>
 </ul>
 </div>
 </section>
@@ -277,7 +276,6 @@ Pesan lewat WhatsApp. Stok dan ongkir dikonfirmasi admin sebelum pembayaran.
 <textarea id="customerAddress" rows="3" autocomplete="street-address" placeholder="Jalan, nomor, kelurahan, kota"></textarea>
 </div>
 
-<!-- INFORMASI PEMBAYARAN DANA -->
 <div class="payment">
 <h3>💳 Metode Pembayaran DANA</h3>
 <p>Silakan transfer ke akun DANA berikut:</p>
@@ -292,7 +290,6 @@ Pesan lewat WhatsApp. Stok dan ongkir dikonfirmasi admin sebelum pembayaran.
 </div>
 
 <div class="drawer-foot">
-
 <div class="summary">
 <div class="summary-row">
 <span>Subtotal produk</span>
@@ -301,12 +298,12 @@ Pesan lewat WhatsApp. Stok dan ongkir dikonfirmasi admin sebelum pembayaran.
 
 <div class="summary-row">
 <span>Ongkos kirim</span>
-<strong id="shippingCost">Rp10.000</strong>
+<strong id="shippingCost">Rp0</strong>
 </div>
 
 <div class="summary-row total">
 <span>Total pembayaran</span>
-<strong id="cartTotal">Rp10.000</strong>
+<strong id="cartTotal">Rp0</strong>
 </div>
 </div>
 
@@ -322,8 +319,6 @@ Pesan lewat WhatsApp. Stok dan ongkir dikonfirmasi admin sebelum pembayaran.
 // PENGATURAN TOKO
 // ====================================
 
-const API_URL = "https://script.google.com/macros/s/AKfycbyLQf1fWQcNUYnyuB0-9itYajW_ZQQIn3cb9vY0dvSllTTIexU4M2qzlH5h5JTPU54Y/exec";
-
 const WA_ADMIN = "6283142121860";
 
 // INFORMASI DANA
@@ -331,7 +326,7 @@ const DANA_NAME = "Sulistia Mahroji";
 const DANA_NUMBER = "083142121860";
 
 // ONGKOS KIRIM
-const SHIPPING_COST = 10000;
+const SHIPPING_COST = 5000;
 
 // ====================================
 // DAFTAR PRODUK
@@ -577,7 +572,6 @@ function getSubtotal() {
 }
 
 function getShipping() {
-  // Ongkir hanya dikenakan jika ada produk dalam keranjang.
   return cart.length > 0 ? SHIPPING_COST : 0;
 }
 
@@ -698,8 +692,11 @@ function checkout() {
   msg += "Nama pemilik: " + DANA_NAME + "\n";
   msg += "Nomor DANA: " + DANA_NUMBER + "\n\n";
 
+  msg += "INFORMASI PEMBAYARAN\n";
+  msg += "Silakan transfer sesuai total pembayaran setelah pesanan dikonfirmasi admin.\n";
+  msg += "Mohon kirim bukti transfer setelah melakukan pembayaran.\n\n";
+
   msg += "Mohon konfirmasi pesanan saya.\n";
-  msg += "Saya akan melakukan pembayaran setelah pesanan dikonfirmasi admin.\n";
   msg += "Terima kasih.";
 
   const whatsappURL =
